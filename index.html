@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Clock">
+    <link rel="apple-touch-icon" href="https://img.icons8.com/nolan/512/time.png">
+
+    <title>Neon Clock</title>
+    <style>
+        body {
+            background-color: #000;
+            color: #fff;
+            font-family: 'Courier New', monospace;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            overflow: hidden;
+        }
+
+        .clock-container {
+            text-align: center;
+            padding: 40px;
+            border-radius: 30px;
+            background: rgba(20, 20, 20, 0.5);
+            box-shadow: 0 0 30px rgba(0, 255, 255, 0.2);
+            border: 1px solid #333;
+        }
+
+        .time {
+            font-size: 60px;
+            font-weight: bold;
+            color: #0ff; /* Неоновый голубой */
+            text-shadow: 0 0 20px #0ff;
+            margin-bottom: 10px;
+        }
+
+        .date {
+            font-size: 20px;
+            color: #888;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="clock-container">
+        <div class="time" id="time">00:00:00</div>
+        <div class="date" id="date">...</div>
+    </div>
+
+    <script>
+        function updateClock() {
+            const now = new Date();
+            
+            // Время
+            const timeString = now.toLocaleTimeString('ru-RU');
+            document.getElementById('time').innerText = timeString;
+            
+            // Дата
+            const options = { weekday: 'long', day: 'numeric', month: 'long' };
+            const dateString = now.toLocaleDateString('ru-RU', options);
+            document.getElementById('date').innerText = dateString;
+        }
+
+        setInterval(updateClock, 1000);
+        updateClock();
+    </script>
+
+</body>
+</html>
